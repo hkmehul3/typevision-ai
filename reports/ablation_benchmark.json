@@ -1,0 +1,261 @@
+{
+  "dataset": {
+    "classes": [
+      "Serif",
+      "Sans_Serif",
+      "Monospace",
+      "Display_Handwritten"
+    ],
+    "train_crops": 1600,
+    "val_crops": 400,
+    "in_distribution_test_crops": 480,
+    "unseen_typeface_test_crops": 480,
+    "image_shape": [
+      64,
+      192
+    ]
+  },
+  "models": {
+    "Classical_CV_36D_SVM": {
+      "train_seconds": 0.84,
+      "feature_dim": 36,
+      "in_distribution_test": {
+        "accuracy": 0.9604,
+        "macro_f1": 0.9601,
+        "by_regime_accuracy": {
+          "clean": 0.9688,
+          "mild_scan": 0.9812,
+          "heavy_camera": 0.9313
+        },
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            111,
+            8,
+            0
+          ],
+          [
+            2,
+            6,
+            110,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            120
+          ]
+        ]
+      },
+      "unseen_typefaces_test": {
+        "accuracy": 0.6,
+        "macro_f1": 0.5915,
+        "by_regime_accuracy": {
+          "clean": 0.6312,
+          "mild_scan": 0.5687,
+          "heavy_camera": 0.6
+        },
+        "confusion_matrix": [
+          [
+            113,
+            6,
+            0,
+            1
+          ],
+          [
+            18,
+            68,
+            13,
+            21
+          ],
+          [
+            3,
+            65,
+            38,
+            14
+          ],
+          [
+            9,
+            39,
+            3,
+            69
+          ]
+        ]
+      }
+    },
+    "TypeResNetMini_1ch_RawPixels": {
+      "device": "cpu",
+      "train_seconds": 118.78,
+      "params": 240060,
+      "best_val_acc": 0.98,
+      "in_distribution_test": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9748,
+        "by_regime_accuracy": {
+          "clean": 0.975,
+          "mild_scan": 0.9812,
+          "heavy_camera": 0.9688
+        },
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            118,
+            2,
+            0
+          ],
+          [
+            0,
+            8,
+            110,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            120
+          ]
+        ],
+        "cpu_latency_ms": 1.221
+      },
+      "unseen_typefaces_test": {
+        "accuracy": 0.4938,
+        "macro_f1": 0.5014,
+        "by_regime_accuracy": {
+          "clean": 0.4875,
+          "mild_scan": 0.5062,
+          "heavy_camera": 0.4875
+        },
+        "confusion_matrix": [
+          [
+            118,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            3,
+            108
+          ],
+          [
+            0,
+            64,
+            50,
+            6
+          ],
+          [
+            2,
+            46,
+            12,
+            60
+          ]
+        ],
+        "cpu_latency_ms": 1.217
+      }
+    },
+    "TypeResNetMini_2ch_PixelsPlusSobel": {
+      "device": "cpu",
+      "train_seconds": 118.18,
+      "params": 240276,
+      "best_val_acc": 0.9925,
+      "in_distribution_test": {
+        "accuracy": 0.9771,
+        "macro_f1": 0.9769,
+        "by_regime_accuracy": {
+          "clean": 0.975,
+          "mild_scan": 0.9875,
+          "heavy_camera": 0.9688
+        },
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            118,
+            1,
+            1
+          ],
+          [
+            1,
+            6,
+            111,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            120
+          ]
+        ],
+        "cpu_latency_ms": 1.254
+      },
+      "unseen_typefaces_test": {
+        "accuracy": 0.4771,
+        "macro_f1": 0.4836,
+        "by_regime_accuracy": {
+          "clean": 0.45,
+          "mild_scan": 0.4938,
+          "heavy_camera": 0.4875
+        },
+        "confusion_matrix": [
+          [
+            117,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            7,
+            3,
+            110
+          ],
+          [
+            0,
+            67,
+            45,
+            8
+          ],
+          [
+            8,
+            49,
+            3,
+            60
+          ]
+        ],
+        "cpu_latency_ms": 1.285
+      }
+    }
+  },
+  "ocr_deskew_benchmark": {
+    "n_documents": 36,
+    "angle_range_deg": [
+      -13.5,
+      13.5
+    ],
+    "mean_abs_angular_error_deg": 0.024,
+    "median_abs_angular_error_deg": 0.029,
+    "max_abs_angular_error_deg": 0.057,
+    "exact_4line_segmentation_rate_pct": 100.0
+  }
+}

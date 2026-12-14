@@ -1,0 +1,11 @@
+{
+  "n_documents": 36,
+  "angle_range_deg": [
+    -13.5,
+    13.5
+  ],
+  "mean_abs_angular_error_deg": 0.024,
+  "median_abs_angular_error_deg": 0.029,
+  "max_abs_angular_error_deg": 0.057,
+  "exact_4line_segmentation_rate_pct": 100.0
+}
